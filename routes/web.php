@@ -1,23 +1,30 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
-use App\Http\Middleware\RoleCheck;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SupplierController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Middleware\RoleCheck;
 
+// === ROUTE PRODUCT ===
+Route::get('/product/export-excel', [ProductController::class, 'exportExcel'])->name('product.export');
+Route::get('/product/export-pdf', [ProductController::class, 'exportPdf'])->name('product.export.pdf');
+Route::get('/product/export-jpg', [ProductController::class, 'exportJpg'])->name('product.export.jpg');
 
 Route::get('/product', [ProductController::class, 'index'])->name('product-index');
 Route::get('/product/create', [ProductController::class, 'create'])->name('product-create');
 Route::post('/product', [ProductController::class, 'store'])->name('product-store');
-Route::get('/product{id}', [ProductController::class, 'show'])->name('product-detail');
-Route::get('/product{id}/edit', [ProductController::class, 'edit'])->name('product-edit');
-Route::put('/product{id}', [ProductController::class, 'update'])->name('product-update');
-Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name("product-deleted");
+Route::get('/product/{id}', [ProductController::class, 'show'])->name('product-detail');
+Route::get('/product/{id}/edit', [ProductController::class, 'edit'])->name('product-edit');
+Route::put('/product/{id}', [ProductController::class, 'update'])->name('product-update');
+Route::delete('/product/{id}', [ProductController::class, 'destroy'])->name('product-deleted');
 
+// === ROUTE SUPPLIER ===
 Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier-index');
 Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier-create');
-Route::get('/supplier', [SupplierController::class, 'store'])->name('supplier-store');
+Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier-store');
 
+// === DEFAULT & AUTH ===
 Route::get('/', function () {
     return view('welcome');
 });
